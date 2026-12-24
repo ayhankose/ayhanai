@@ -1,0 +1,10 @@
+# Only the reviewed demo and its documentation are published.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/demo.ts
+!/cli.mjs
+!/demo.test.mjs
+!/logo.png
+!/package.json

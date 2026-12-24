@@ -1,0 +1,10 @@
+{
+  "name": "ayhanai-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node cli.mjs",
+    "test": "node --test demo.test.mjs"
+  }
+}
