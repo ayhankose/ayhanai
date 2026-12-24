@@ -2,6 +2,8 @@
 /*
 !/.gitignore
 !/README.md
+!/README.tr.md
+!/demo-en.ts
 !/LICENSE
 !/demo.ts
 !/cli.mjs

@@ -3,6 +3,17 @@ import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import { demoReply, examples } from "./demo.ts";
 
+test("English starts by default and supports follow-up prompts", () => {
+  const output = execFileSync(process.execPath, ["cli.mjs"], {
+    cwd: new URL(".", import.meta.url),
+    input: "2\nMake it shorter\n/new\n3\n/exit\n",
+    encoding: "utf8",
+  });
+  assert.match(output, /Kamondo Steps/);
+  assert.match(output, /sunset in Moda/);
+  assert.match(output, /time\.sleep/);
+});
+
 test("Menüdeki her öneri kendi örneğini açar", () => {
   const expected = { write: /kurabiye/, plan: /Karaköy/, code: /time\.sleep/ };
   assert.equal(examples.length, Object.keys(expected).length);
@@ -23,7 +34,7 @@ test("Desteklenmeyen konularda demo sınırını belirtir", () => {
 });
 
 test("Yeni sohbet önceki yanıtı unutur, çıkış komutu oturumu kapatır", () => {
-  const output = execFileSync(process.execPath, ["cli.mjs"], {
+  const output = execFileSync(process.execPath, ["cli.mjs", "--tr"], {
     cwd: new URL(".", import.meta.url),
     input: "1\nkısalt\n/yeni\nkısalt\n/çık\n3\n",
     encoding: "utf8",

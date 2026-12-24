@@ -1,15 +1,20 @@
 import { createInterface } from "node:readline";
 import { stdin, stdout } from "node:process";
-import { demoReply, examples } from "./demo.ts";
+import * as english from "./demo-en.ts";
+import * as turkish from "./demo.ts";
 
-const lines = createInterface({ input: stdin, output: stdout, prompt: "Sen › " });
+const tr = process.argv.includes("--tr");
+const { demoReply, examples } = tr ? turkish : english;
+const lines = createInterface({ input: stdin, output: stdout, prompt: tr ? "Sen › " : "You › " });
 const interactive = Boolean(stdin.isTTY && stdout.isTTY);
 let previous;
 
 function showExamples() {
-  console.log("AyhanAI · Çevrimdışı sohbet demosu\n");
+  console.log(tr ? "AyhanAI · Çevrimdışı sohbet demosu\n" : "AyhanAI · Offline chat demo\n");
   examples.forEach(({ prompt }, i) => console.log(`${i + 1}  ${prompt}`));
-  console.log("\nBir numara seç veya bir mesaj yaz. /yeni ile baştan başla, /çık ile kapat.\n");
+  console.log(tr
+    ? "\nBir numara seç veya bir mesaj yaz. /yeni ile baştan başla, /çık ile kapat.\n"
+    : "\nPick a number or type a message. Use /new to reset or /exit to quit.\n");
 }
 
 if (interactive) {
@@ -20,7 +25,7 @@ if (interactive) {
 for await (const line of lines) {
   const input = line.trim();
   if (input === "/çık" || input === "/cik" || input === "/exit") break;
-  if (input === "/yeni") {
+  if (input === "/yeni" || input === "/new") {
     previous = undefined;
     showExamples();
   } else if (input) {
