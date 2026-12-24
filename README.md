@@ -7,7 +7,9 @@
 <p align="center">
   <a href="#hemen-dene">Hemen dene</a> ·
   <a href="./demo.ts">Örnek yanıtlar</a> ·
-  <a href="https://github.com/ayhankose/ayhanai/issues">Geri bildirim</a>
+  <a href="https://github.com/ayhankose/ayhanai/issues">Geri bildirim</a> ·
+  <a href="https://discord.gg/rq4Sc4jX6Q">Discord</a> ·
+  <a href="./LICENSE">Apache 2.0</a>
 </p>
 
 AyhanAI, Türkçe sohbet ve kodlama için geliştirilen bir asistan. Burada web demosunda kullandığımız örnek yanıtları bilgisayarında deneyebilirsin. **Demo çevrimdışı çalışır.** Hesap açman, API anahtarı girmen veya paket kurman gerekmez.
@@ -48,3 +50,9 @@ node --test demo.test.mjs
 ```
 
 Hata bildirirken Node.js sürümünü, yeniden üretme adımlarını ve beklediğin sonucu yaz. GitHub bildirimleri herkese açıktır. Kişisel veri, özel yazışma veya erişim anahtarı paylaşma.
+
+## Lisans
+
+Copyright 2026 ayhankose
+
+Bu depodaki yazılım ve belgeler [Apache License 2.0](./LICENSE) kapsamında yayımlanır. AyhanAI logosu (`logo.png`) lisans kapsamı dışındadır. AyhanAI markası için ayrıca kullanım izni verilmez.
