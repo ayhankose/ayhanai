@@ -45,10 +45,10 @@ node cli.mjs --tr
 | Ürün | Güncel durum |
 | --- | --- |
 | **AyhanAI CLI** | Bu depodan kullanabilirsin. İki dildeki örnekler, yanıt seçimi ve testler açık kaynak. |
-| **AyhanAI Chat** | Web önizlemesinde Google ile giriş, misafir kullanımı ve sekmeye özel geçmiş var. Sırada hesap tercihleri ve cihazlar arasında sohbet eşitleme var. |
+| **AyhanAI Chat** | Web önizlemesinde Google ile giriş yaparak profilini, dilini ve temayı ayarlayabilirsin. Kayıtlı sohbetlerini farklı cihazlarda arayabilir, yeniden adlandırabilir veya silebilirsin. Misafir sohbetleri açık sekmede kalır. |
 | **AyhanAI Code** | Windows için planladığımız ajan proje dosyalarını inceleyecek, değişiklik önerecek ve onayınla test çalıştıracak. |
 
-Hedefimiz GPT-OSS 120B ile günlük mesaj kotası olmadan ücretsiz sohbet sunmak. Bugünkü demo yerel olarak hazır yanıtlarla çalıştığı için kullanım sayacı yok. Canlı modele erişim henüz sunulmuyor.
+Hedefimiz GPT-OSS 120B ile günlük mesaj kotası olmadan ücretsiz sohbet sunmak. Çevrimdışı terminal demosu hazır yanıtlar kullanır ve kullanım sayacı içermez. Canlı modele erişim henüz sunulmuyor.
 
 ## Hangi veriler cihazında kalır?
 

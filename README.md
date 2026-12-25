@@ -44,10 +44,10 @@ Type `/new` to clear the previous reply or `/exit` to quit. The demo displays co
 | Product | Where it stands |
 | --- | --- |
 | **AyhanAI CLI** | Available here. The bilingual examples, local reply selection and tests are open source. |
-| **AyhanAI Chat** | Web preview with Google sign-in, guest access and tab-local history. Next up are account preferences and synced conversations. |
+| **AyhanAI Chat** | In the web preview, sign in with Google to customize your profile, language and theme. Search, rename or delete saved chats across devices. Guest chats stay in the current tab. |
 | **AyhanAI Code** | Planned Windows assistant for reviewing project files, suggesting changes and running tests with your approval. |
 
-Our goal is free chat with GPT-OSS 120B without a daily message quota. The current demo has no usage counter because it runs locally with prepared replies. It does not include access to a hosted model.
+Our goal is free chat with GPT-OSS 120B without a daily message quota. The offline CLI uses prepared replies and has no usage counter. It does not include access to a hosted model.
 
 ## What stays on your device?
 
