@@ -12,7 +12,7 @@
 
 AyhanAI ile **Türkçe veya İngilizce** metin yazabilir, bir gezi planlayabilir ya da kod örneklerini inceleyebilirsin. Bir duyuru taslağıyla başla, ardından daha kısa bir sürümünü iste.
 
-**Terminal demosunu hemen deneyebilirsin.** Açık kaynak sürüm Node.js 24 ve üzerinde çevrimdışı çalışır. Hesap açman, API anahtarı girmen veya ek paket kurman gerekmez. Web önizlemesindeki hazır yanıtları kullanır. Canlı model bağlantısı üzerinde çalışıyoruz.
+**Terminal demosunu hemen deneyebilirsin.** Açık kaynak sürüm Node.js 24 ve üzerinde çevrimdışı çalışır. Hesap açman, API anahtarı girmen veya ek paket kurman gerekmez. Web önizlemesindeki misafir moduyla aynı hazır yanıtları kullanır.
 
 ## Kurulum
 
@@ -45,10 +45,10 @@ node cli.mjs --tr
 | Ürün | Güncel durum |
 | --- | --- |
 | **AyhanAI CLI** | Bu depodan kullanabilirsin. İki dildeki örnekler, yanıt seçimi ve testler açık kaynak. |
-| **AyhanAI Chat** | Web önizlemesinde Google ile giriş yaparak profilini, dilini ve temayı ayarlayabilirsin. Kayıtlı sohbetlerini farklı cihazlarda arayabilir, yeniden adlandırabilir veya silebilirsin. Misafir sohbetleri açık sekmede kalır. |
+| **AyhanAI Chat** | Web önizlemesinde Google ile giriş yaparak profilini, dilini ve temayı ayarlayabilirsin. Kayıtlı sohbetlerini farklı cihazlarda arayabilir, yeniden adlandırabilir veya silebilirsin. Misafir sohbetleri açık sekmede kalır. Canlı erişimi olan üyeler model seçebilir, görsel veya kod ekleyebilir ve kaynak bağlantılarıyla web’de arama yapabilir. |
 | **AyhanAI Code** | Windows için planladığımız ajan proje dosyalarını inceleyecek, değişiklik önerecek ve onayınla test çalıştıracak. |
 
-Hedefimiz GPT-OSS 120B ile günlük mesaj kotası olmadan ücretsiz sohbet sunmak. Çevrimdışı terminal demosu hazır yanıtlar kullanır ve kullanım sayacı içermez. Canlı modele erişim henüz sunulmuyor.
+Hedefimiz GPT-OSS 120B ile günlük mesaj kotası olmadan ücretsiz sohbet sunmak. Çevrimdışı terminal demosu hazır yanıtlar kullanır ve kullanım sayacı içermez. Terminal demosu canlı modele bağlanmaz.
 
 ## Hangi veriler cihazında kalır?
 
