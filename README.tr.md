@@ -1,23 +1,20 @@
 <p align="center">
-  <img src="./logo.png" alt="AyhanAI" width="278">
-</p>
-
-<h1 align="center">AyhanAI · Türkçe sohbet demosu</h1>
-<p align="center">Bir duyuru yaz, İstanbul’da bir gün planla ya da küçük bir Python örneği gör.</p>
-<p align="center">
   <a href="./README.md">English</a> ·
-  <a href="#hemen-dene">Hemen dene</a> ·
-  <a href="./demo.ts">Örnek yanıtlar</a> ·
-  <a href="https://github.com/ayhankose/ayhanai/issues">Geri bildirim</a> ·
+  <a href="#kurulum">Kurulum</a> ·
+  <a href="#yol-haritasi">Yol haritası</a> ·
   <a href="https://discord.gg/rq4Sc4jX6Q">Discord</a> ·
-  <a href="./LICENSE">Apache 2.0</a>
+  <a href="https://github.com/ayhankose/ayhanai/issues">Geri bildirim</a>
 </p>
 
-AyhanAI, Türkçe sohbet ve kodlama için geliştirilen bir asistan. Burada web demosunda kullandığımız örnek yanıtları bilgisayarında deneyebilirsin. **Demo çevrimdışı çalışır.** Hesap açman, API anahtarı girmen veya paket kurman gerekmez.
+![AyhanAI web önizlemesi, yeşil TV maskotu ve üç sohbet örneği](./preview/home-tr.png)
 
-## Hemen dene
+# AyhanAI
 
-Node.js 24 veya üzeri ve Git ile terminalde çalıştır.
+AyhanAI ile **Türkçe veya İngilizce** metin yazabilir, bir gezi planlayabilir ya da kod örneklerini inceleyebilirsin. Bir duyuru taslağıyla başla, ardından daha kısa bir sürümünü iste.
+
+**Terminal demosunu hemen deneyebilirsin.** Açık kaynak sürüm Node.js 24 ve üzerinde çevrimdışı çalışır. Hesap açman, API anahtarı girmen veya ek paket kurman gerekmez. Web önizlemesindeki hazır yanıtları kullanır. Canlı model bağlantısı üzerinde çalışıyoruz.
+
+## Kurulum
 
 ```sh
 git clone https://github.com/ayhankose/ayhanai.git
@@ -25,35 +22,46 @@ cd ayhanai
 node cli.mjs --tr
 ```
 
-Önce `2` yaz, ardından `Kısalt` de. İstanbul rotasını tek paragrafta göreceksin.
+İngilizce için `node cli.mjs` çalıştır. Git kullanmıyorsan [kaynak kodunu indir](https://github.com/ayhankose/ayhanai/archive/refs/heads/main.zip), arşivi aç ve klasörün içinde aynı Node komutunu çalıştır.
 
-| Girdi | Sonuç |
+| Önce seç | Sonra yaz | Sonuç |
+| --- | --- | --- |
+| `1` · Metin yaz | `Kısalt` | Kahve dükkânının açılışı için birkaç satırlık duyuru |
+| `2` · Gezi planla | `Özetle` | Karaköy’den Moda’ya bir günlük İstanbul rotası |
+| `3` · Kod yaz | `JavaScript ile göster` | Önce Python, ardından JavaScript ile geri sayım |
+
+Önceki yanıtı unutmak için `/yeni`, oturumu kapatmak için `/çık` yaz. Demo kodu ekranda gösterir ve çalıştırmayı sana bırakır.
+
+<details>
+<summary><strong>Web önizlemesinde örnek sohbeti gör</strong></summary>
+
+![AyhanAI Chat bir kafe açılış duyurusunu kısaltıyor](./preview/chat-tr.png)
+
+</details>
+
+<a name="yol-haritasi"></a>
+## Yol haritası
+
+| Ürün | Güncel durum |
 | --- | --- |
-| `1` | Kahve dükkânı için açılış duyurusu |
-| `2` | Karaköy’den Moda’ya bir günlük rota |
-| `3` | Python ile geri sayım örneği |
-| `Kısalt` | Son duyurunun veya rotanın özeti |
-| `/yeni` | Önceki yanıtı unut ve menüyü göster |
-| `/çık` | Oturumu kapat |
+| **AyhanAI CLI** | Bu depodan kullanabilirsin. İki dildeki örnekler, yanıt seçimi ve testler açık kaynak. |
+| **AyhanAI Chat** | Web önizlemesinde Google ile giriş, misafir kullanımı ve sekmeye özel geçmiş var. Sırada hesap tercihleri ve cihazlar arasında sohbet eşitleme var. |
+| **AyhanAI Code** | Windows için planladığımız ajan proje dosyalarını inceleyecek, değişiklik önerecek ve onayınla test çalıştıracak. |
 
-## Nasıl çalışıyor?
+Hedefimiz GPT-OSS 120B ile günlük mesaj kotası olmadan ücretsiz sohbet sunmak. Bugünkü demo yerel olarak hazır yanıtlarla çalıştığı için kullanım sayacı yok. Canlı modele erişim henüz sunulmuyor.
 
-[`demo.ts`](./demo.ts) Türkçe anahtar kelimelere göre hazır bir yanıt seçer. [`cli.mjs`](./cli.mjs) takip mesajları için yalnızca son yanıtı bellekte tutar. Program mesajları ağa göndermez, diske kaydetmez ve gösterilen kodu çalıştırmaz.
+## Hangi veriler cihazında kalır?
 
-AyhanAI Chat için hedefimiz GPT-OSS 120B ile ücretsiz ve mesaj kotasız sohbet. AyhanAI Code için Windows’ta çalışan bir kodlama ajanı planlıyoruz. Bu depo yalnızca örnek sohbeti içerir. Canlı model erişimi ve masaüstü ajanı henüz kullanıma açılmadı.
+Terminal demosu takip soruların için yalnızca son yanıtı bellekte tutar. Sohbetleri diske yazmaz veya mesajları ağ üzerinden göndermez. Terminal uygulaman eski ekran çıktılarını saklayabilir.
+
+Depoda [terminal arayüzü](./cli.mjs), [Türkçe](./demo.ts) ve [İngilizce](./demo-en.ts) örnekler, [testler](./demo.test.mjs) ve belgeler bulunur. Web uygulaması, hesap hizmetleri ve model bağlantıları ayrı geliştirilir.
 
 ## Katkıda bulun
 
-Yeni bir Türkçe örnek eklerken [testlere](./demo.test.mjs) örnek bir mesaj ve beklenen sonuç için bir kontrol ekle. Bu komutla tüm testleri çalıştırabilirsin.
-
-```sh
-node --test demo.test.mjs
-```
-
-Hata bildirirken Node.js sürümünü, yeniden üretme adımlarını ve beklediğin sonucu yaz. GitHub bildirimleri herkese açıktır. Kişisel veri, özel yazışma veya erişim anahtarı paylaşma.
+- Yol haritasını Türkçe veya İngilizce konuşmak için [Discord’a katıl](https://discord.gg/rq4Sc4jX6Q).
+- [Örnek öner veya hata bildir](https://github.com/ayhankose/ayhanai/issues/new/choose). Güvenlik konularını [özel olarak ilet](./SECURITY.md).
+- [Katkı rehberini oku](./CONTRIBUTING.md) ve değişikliklerini göndermeden önce `node --test demo.test.mjs` komutunu çalıştır.
 
 ## Lisans
 
-Copyright 2026 ayhankose
-
-Bu depodaki yazılım ve belgeler [Apache License 2.0](./LICENSE) kapsamında yayımlanır. AyhanAI logosu (`logo.png`) lisans kapsamı dışındadır. AyhanAI markası için ayrıca kullanım izni verilmez.
+Copyright 2026 ayhankose. Kod ve belgeler [Apache 2.0](./LICENSE) lisansıyla yayımlanır. AyhanAI logosu, maskotu ve ürün görselleri kapsam dışındadır. Marka kullanım hakkı verilmez.

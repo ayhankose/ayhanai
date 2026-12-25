@@ -1,22 +1,20 @@
 <p align="center">
-  <img src="./logo.png" alt="AyhanAI" width="278">
-</p>
-
-<h1 align="center">AyhanAI Chat</h1>
-<p align="center">Try the offline chat demo in English or Turkish.</p>
-<p align="center">
   <a href="./README.tr.md">Türkçe</a> ·
   <a href="#quick-start">Quick start</a> ·
+  <a href="#roadmap">Roadmap</a> ·
   <a href="https://discord.gg/rq4Sc4jX6Q">Discord</a> ·
-  <a href="https://github.com/ayhankose/ayhanai/issues">Feedback</a> ·
-  <a href="./LICENSE">Apache 2.0</a>
+  <a href="https://github.com/ayhankose/ayhanai/issues">Issues</a>
 </p>
 
-Write a café announcement, plan a day in Istanbul, or explore a Python countdown. This repository brings the prepared examples from the AyhanAI web demo to your terminal. It runs offline without an account, an API key, or third-party packages.
+![AyhanAI web preview with the green TV mascot and three conversation starters](./preview/home-en.png)
+
+# AyhanAI
+
+AyhanAI is a bilingual assistant for writing, planning and coding. Start with a rough idea, ask for a shorter draft, or explore a code example in **English or Turkish**.
+
+**Try it today in your terminal.** The open-source demo runs offline on Node.js 24+, with no API key, account or package installation. It uses the same prepared replies as our web preview. Live model access is still in development.
 
 ## Quick start
-
-With Git and Node.js 24 or newer installed, run these commands in a terminal.
 
 ```sh
 git clone https://github.com/ayhankose/ayhanai.git
@@ -24,33 +22,45 @@ cd ayhanai
 node cli.mjs
 ```
 
-For Turkish, run `node cli.mjs --tr`.
+For Turkish, run `node cli.mjs --tr`. To skip Git, [download the source](https://github.com/ayhankose/ayhanai/archive/refs/heads/main.zip), extract it and run the same Node command inside the folder.
 
-Type `2`, then ask `Make it shorter`. You'll get a compact version of the itinerary.
+| Try | Then ask | What you'll see |
+| --- | --- | --- |
+| `1` · Write a post | `Make it shorter` | A café opening announcement condensed to a few lines |
+| `2` · Plan a trip | `Summarize it` | A day in Istanbul, from Karaköy to Moda |
+| `3` · Write code | `Show me JavaScript` | A countdown in Python, then JavaScript |
 
-| Input | Result |
+Type `/new` to clear the previous reply or `/exit` to quit. The demo displays code without executing it.
+
+<details>
+<summary><strong>See a two-turn conversation in the web preview</strong></summary>
+
+![AyhanAI Chat shortening a café announcement](./preview/chat-en.png)
+
+</details>
+
+## Roadmap
+
+| Product | Where it stands |
 | --- | --- |
-| `1` | Opening announcement for a coffee shop |
-| `2` | A day in Istanbul, from Karaköy to Moda |
-| `3` | A ten-second Python countdown |
-| `Make it shorter` | A shorter version of the last announcement or itinerary |
-| `/new` | Clear the last reply and show the menu |
-| `/exit` | Close the demo |
+| **AyhanAI CLI** | Available here. The bilingual examples, local reply selection and tests are open source. |
+| **AyhanAI Chat** | Web preview with Google sign-in, guest access and tab-local history. Next up are account preferences and synced conversations. |
+| **AyhanAI Code** | Planned Windows assistant for reviewing project files, suggesting changes and running tests with your approval. |
 
-## How it works
+Our goal is free chat with GPT-OSS 120B without a daily message quota. The current demo has no usage counter because it runs locally with prepared replies. It does not include access to a hosted model.
 
-The terminal reads your message and selects a prepared reply from the [English](./demo-en.ts) or [Turkish](./demo.ts) examples. It keeps only the last reply in memory for follow-up questions. It does not send messages over the network, save chats to disk, or run the code it prints.
+## What stays on your device?
 
-Our goal for AyhanAI Chat is free, unlimited messaging with GPT-OSS 120B. We're also planning AyhanAI Code, a Windows coding assistant. This demo includes sample conversations only. Live model access and the desktop assistant are still in development.
+The CLI keeps the previous reply in memory for follow-ups. It never writes a chat log or sends a prompt over the network. Your terminal may retain its own scrollback.
 
-## Contributing
+The repository contains the [terminal interface](./cli.mjs), [English](./demo-en.ts) and [Turkish](./demo.ts) examples, [tests](./demo.test.mjs) and public documentation. The hosted application, account services and model integrations are maintained separately.
 
-To add an example, include a matching input and expected result in [the tests](./demo.test.mjs). Run the test suite with `node --test demo.test.mjs`.
+## Get involved
 
-For bug reports, include your Node.js version, reproduction steps, and expected behavior. Issues are public. Keep personal data, private conversations, and credentials out of reports.
+- [Join Discord](https://discord.gg/rq4Sc4jX6Q) to discuss the roadmap in English or Turkish.
+- [Suggest an example or report a bug](https://github.com/ayhankose/ayhanai/issues/new/choose). For security concerns, [report privately](./SECURITY.md).
+- [Contribute a change](./CONTRIBUTING.md) and run `node --test demo.test.mjs` before opening a pull request.
 
 ## License
 
-Copyright 2026 ayhankose
-
-The software and documentation in this repository are licensed under the [Apache License 2.0](./LICENSE). The logo (`logo.png`) is excluded from this license. No trademark rights in the AyhanAI brand are granted.
+Copyright 2026 ayhankose. Code and documentation are licensed under [Apache 2.0](./LICENSE). The AyhanAI logo, mascot and product screenshots are excluded. No trademark rights are granted.

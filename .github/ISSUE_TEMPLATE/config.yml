@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private security report · Özel güvenlik bildirimi
+    url: https://github.com/ayhankose/ayhanai/security/advisories/new
+    about: Send security concerns privately. Güvenlik sorunlarını özel olarak ilet.
+  - name: Discord
+    url: https://discord.gg/rq4Sc4jX6Q
+    about: Ask the community a question. Topluluğa soru sor.
