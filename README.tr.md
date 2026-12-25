@@ -45,7 +45,7 @@ node cli.mjs --tr
 | Ürün | Güncel durum |
 | --- | --- |
 | **AyhanAI CLI** | Bu depodan kullanabilirsin. İki dildeki örnekler, yanıt seçimi ve testler açık kaynak. |
-| **AyhanAI Chat** | Web önizlemesinde Google ile giriş yaparak profilini, dilini ve temayı ayarlayabilirsin. Kayıtlı sohbetlerini farklı cihazlarda arayabilir, yeniden adlandırabilir veya silebilirsin. Misafir sohbetleri açık sekmede kalır. Canlı erişimi olan üyeler model seçebilir, görsel veya kod ekleyebilir ve kaynak bağlantılarıyla web’de arama yapabilir. |
+| **AyhanAI Chat** | Web önizlemesinde Google ile giriş yaparak profilini, dilini ve temayı ayarlayabilirsin. Kayıtlı sohbetlerini farklı cihazlarda arayabilir, yeniden adlandırabilir veya silebilirsin. Misafir sohbetleri açık sekmede kalır. Canlı erişimi olan üyeler model seçebilir, görsel ekleyebilir, bir klasördeki kod dosyalarını göndermeden önce inceleyebilir ve kaynak bağlantılarıyla web’de arama yapabilir. |
 | **AyhanAI Code** | Windows için planladığımız ajan proje dosyalarını inceleyecek, değişiklik önerecek ve onayınla test çalıştıracak. |
 
 Hedefimiz GPT-OSS 120B ile günlük mesaj kotası olmadan ücretsiz sohbet sunmak. Çevrimdışı terminal demosu hazır yanıtlar kullanır ve kullanım sayacı içermez. Terminal demosu canlı modele bağlanmaz.
