@@ -1,11 +1,11 @@
-## What changed? · Ne değişti?
+## What changed and why?
 
-## Before and after · Önce ve sonra
+## Before and after
 
-<!-- Use fictional inputs. Yalnızca kurgu örnekler kullan. -->
+<!-- Include one fictional example. -->
 
-## Checks · Kontroller
+## Checks
 
-- [ ] I ran `node --test demo.test.mjs`. Testleri çalıştırdım.
-- [ ] I checked both languages. Her iki dili kontrol ettim.
-- [ ] The change contains no secrets or personal data. Gizli bilgi veya kişisel veri eklemedim.
+- [ ] I ran the offline demo and publication tests.
+- [ ] I reviewed the staged diff and any images.
+- [ ] The changes contain no secrets, personal data or private application files.

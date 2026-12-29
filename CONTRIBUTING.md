@@ -1,25 +1,19 @@
 # Contributing to AyhanAI
 
-[Türkçe](#türkçe) · [Security reports](./SECURITY.md)
+Start with a small change to a prepared reply, a follow-up test or the [offline guide](./docs/guide.md). Use English for submissions and fictional examples. Keep the CLI offline and free of dependencies.
 
-We welcome small improvements to the offline demo. Good first changes include a more natural reply, a missing Turkish spelling, a clearer error message or a test for a follow-up question.
+## Before you commit
 
-1. Fork the repository, clone your fork and create a branch.
-2. Run `node cli.mjs` and `node cli.mjs --tr` with Node.js 24 or newer.
-3. Edit the relevant example in [demo-en.ts](./demo-en.ts) or [demo.ts](./demo.ts). For a new numbered option, keep its key and order consistent across both files.
-4. Add a test to [demo.test.mjs](./demo.test.mjs). Include the starting input, follow-up and one detail that must survive the edit.
-5. Run `node --test demo.test.mjs`. Open a pull request with a brief before-and-after example using fictional data.
+1. Fork and clone the project. Create a branch. Use Node.js 24 or newer and Git.
+2. Review [the hooks](./.githooks) and [the guard](./scripts/guard.mjs). Check `git config --get core.hooksPath` first. If the repository has no custom hooks, enable these with `git config --local core.hooksPath .githooks`. Existing hook users can integrate the two checks with their own workflow.
+3. Run `node cli.mjs`. Edit [the example replies](./demo-en.ts) and add tests in [demo.test.mjs](./demo.test.mjs).
+4. Run `node --test demo.test.mjs scripts/guard.test.mjs`. Stage only intended paths. Inspect `git diff --cached` and run `node scripts/guard.mjs --staged`.
+5. Open a pull request with one before-and-after example. Report security concerns [privately](./SECURITY.md).
 
-Keep the CLI offline and free of dependencies. Send [security reports privately](./SECURITY.md). Issues and pull requests are public, so omit any credentials, personal conversations and system logs.
+## Publication boundary
 
-## Türkçe
+The pre-commit check reads staged Git objects. The pre-push check examines the pushed tip and outgoing commits. A clean final diff can still have sensitive intermediate commits. GitHub Actions runs the checks again after submission.
 
-Çevrimdışı demo için küçük değişikliklerle başlayabilirsin. Daha doğal bir yanıt, farklı bir Türkçe yazım veya bir takip sorusu için test ekleyebilirsin.
+New paths require explicit review in both `.gitignore` and the guard. Review the actual pixels of every changed preview. Only then record that file’s SHA-256 digest in `scripts/preview-sha256.json`. Never approve unknown images in bulk.
 
-1. Depoyu kendi hesabına çatalla, bilgisayarına indir ve bir dal aç.
-2. Node.js 24 veya üzeriyle `node cli.mjs --tr` ve `node cli.mjs` komutlarını dene.
-3. İlgili örneği [demo.ts](./demo.ts) veya [demo-en.ts](./demo-en.ts) içinde düzenle. Numaralı seçenek ekliyorsan iki dilde de aynı anahtarı ve sırayı kullan.
-4. [demo.test.mjs](./demo.test.mjs) içine bir test ekle. İlk mesajı, takip sorusunu ve yanıtın koruması gereken bir ayrıntıyı kontrol et.
-5. `node --test demo.test.mjs` çalıştır. Değişikliği gönderirken kurgu verilerle önceki ve yeni davranışı göster.
-
-Terminal demosu ek paket istemeden çevrimdışı çalışmalı. Güvenlik bildirimlerini [özel kanaldan gönder](./SECURITY.md). Herkese açık bildirimlere gizli anahtar, kişisel yazışma veya sistem kaydı ekleme.
+If a check fails, stop and review the staged files and outgoing history before sharing anything. A local hook only protects clones where it is enabled. See [the release guide](./docs/releases.md) for maintainer instructions.

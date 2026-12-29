@@ -1,15 +1,15 @@
 ---
-name: Bug report · Hata bildirimi
-about: Report an unexpected result in the offline demo. Demodaki bir hatayı bildir.
+name: Bug report
+about: Report unexpected behavior in the offline demo.
 title: "[CLI] "
 ---
 
-<!-- Public report. Use fictional data only. Herkese açık, yalnızca kurgu veri kullan. -->
+<!-- Use only fictional inputs. Report security issues through the private form. -->
 
-### Node version, OS and language · Node sürümü, işletim sistemi ve dil
+### Demo version, Node.js version and operating system
 
-### Steps to reproduce · Hatayı tekrarlama adımları
+### Steps to reproduce
 
-### Expected result · Beklenen sonuç
+### Expected result
 
-### Actual result · Gerçek sonuç
+### Actual result

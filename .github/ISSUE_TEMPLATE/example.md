@@ -1,13 +1,13 @@
 ---
-name: Suggest an example · Örnek öner
-about: Propose a new prompt, follow-up or translation. Yeni bir örnek veya çeviri öner.
+name: Suggest an example
+about: Propose a new prompt or follow-up for the offline demo.
 title: "[Example] "
 ---
 
-<!-- Use a fictional example. Kurgu bir örnek kullan. -->
+<!-- Use fictional data only. -->
 
-### What would you like to try? · Ne denemek istiyorsun?
+### What would you like to try?
 
-### Example prompt · Örnek mesaj
+### Opening message and follow-up
 
-### Expected reply and follow-up · Beklenen yanıt ve takip sorusu
+### What should the reply preserve?

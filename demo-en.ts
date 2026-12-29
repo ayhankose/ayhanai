@@ -10,15 +10,15 @@ There’s a new coffee shop on the block. We’re opening our doors this Saturda
 
 To celebrate, your first coffee comes with a free cookie. Bring a friend and say hello!`;
 
-const itinerary = `Here’s a day in Istanbul on foot and by ferry, starting in Karaköy and ending in Moda.
+const itinerary = `Here’s a day in Istanbul on foot and by ferry, starting in Karakoy and ending in Moda.
 
-09:00  ·  Karaköy
+09:00  ·  Karakoy
 Start with breakfast, climb the Kamondo Steps and wander through the streets around Galata Tower.
 
-12:30  ·  Eminönü
+12:30  ·  Eminonu
 Walk across Galata Bridge, explore the Spice Bazaar and stop for lunch at a neighborhood restaurant.
 
-15:00  ·  Kadıköy
+15:00  ·  Kadikoy
 Grab a seat on the ferry’s open deck. Once you land, stroll through the market and stop for coffee.
 
 18:00  ·  Moda
@@ -41,8 +41,8 @@ Change 10 to 30 for a half-minute timer.`;
 export function demoReply(prompt: string, previous?: string) {
   const text = prompt.toLowerCase().replaceAll("i\u0307", "i");
   if (/shorter|shorten|brief|summari[sz]e|condense/.test(text) && previous) {
-    if (previous.includes("Karaköy")) return "Explore Karaköy and Galata in the morning, walk to Eminönü for lunch, then take the ferry to Kadıköy for sunset in Moda.";
-    if (/coffee|kahve/.test(previous)) return "We open Saturday at 10 am! Your first coffee comes with a free cookie. See you there! ☕";
+    if (previous.includes("Karakoy")) return "Explore Karakoy and Galata in the morning, walk to Eminonu for lunch, then take the ferry to Kadikoy for sunset in Moda.";
+    if (/coffee/.test(previous)) return "We open Saturday at 10 am! Your first coffee comes with a free cookie. See you there! ☕";
   }
   if (/javascript|typescript/.test(text)) return `Here’s a JavaScript countdown.
 

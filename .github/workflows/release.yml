@@ -1,0 +1,40 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'ayhankose/ayhanai'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the tag and build the offline demo
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          node --test demo.test.mjs scripts/guard.test.mjs
+          node scripts/release.mjs "$GITHUB_REF_NAME"
+          cd dist
+          sha256sum -c SHA256SUMS
+          unzip -q ayhanai-demo-*.zip
+          node --test ayhanai-demo-*/demo.test.mjs
+      - name: Publish versioned files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "AyhanAI Offline Demo $GITHUB_REF_NAME" \
+            --notes-file dist/notes.md dist/ayhanai-demo-*.zip dist/SHA256SUMS

@@ -1,45 +1,46 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { test } from "node:test";
-import { demoReply, examples } from "./demo.ts";
+import { demoReply, examples } from "./demo-en.ts";
 
-test("English starts by default and supports follow-up prompts", () => {
-  const output = execFileSync(process.execPath, ["cli.mjs"], {
-    cwd: new URL(".", import.meta.url),
-    input: "2\nMake it shorter\n/new\n3\n/exit\n",
-    encoding: "utf8",
-  });
-  assert.match(output, /Kamondo Steps/);
-  assert.match(output, /sunset in Moda/);
-  assert.match(output, /time\.sleep/);
+const run = input => execFileSync(process.execPath, ["cli.mjs"], {
+  cwd: new URL(".", import.meta.url), input, encoding: "utf8", timeout: 5000,
 });
 
-test("Menüdeki her öneri kendi örneğini açar", () => {
-  const expected = { write: /kurabiye/, plan: /Karaköy/, code: /time\.sleep/ };
+test("Every menu choice opens the matching example", () => {
+  const expected = { write: /cookie/, plan: /Kamondo Steps/, code: /time\.sleep/ };
   assert.equal(examples.length, Object.keys(expected).length);
-  for (const { key, prompt } of examples) {
+  examples.forEach(({key, prompt}, i) => {
     assert.match(demoReply(prompt), expected[key]);
-  }
-});
-
-test("Türkçe büyük harfleri ve kısa takip mesajlarını anlar", () => {
-  const reply = demoReply("İSTANBUL GEZİSİ");
-  const summary = demoReply("KISALT", reply);
-  assert.match(summary, /Kadıköy/);
-  assert.ok(summary.length < reply.length);
-});
-
-test("Desteklenmeyen konularda demo sınırını belirtir", () => {
-  assert.match(demoReply("Bugün hava kaç derece?"), /örnek yanıtlarla/);
-});
-
-test("Yeni sohbet önceki yanıtı unutur, çıkış komutu oturumu kapatır", () => {
-  const output = execFileSync(process.execPath, ["cli.mjs", "--tr"], {
-    cwd: new URL(".", import.meta.url),
-    input: "1\nkısalt\n/yeni\nkısalt\n/çık\n3\n",
-    encoding: "utf8",
+    assert.ok(run(`${i + 1}\n/exit\n`).includes(demoReply(prompt)));
   });
-  assert.match(output, /Cumartesi saat 10.00/);
-  assert.match(output, /örnek yanıtlarla/);
-  assert.doesNotMatch(output, /time\.sleep/);
+});
+
+test("Shortening preserves the opening time and offer", () => {
+  const full = demoReply("Write a café opening announcement");
+  const short = demoReply("MAKE IT SHORTER", full);
+  assert.match(short, /Saturday at 10 am/);
+  assert.match(short, /free cookie/);
+  assert.ok(short.length < full.length);
+});
+
+test("A follow-up uses the most recent reply", () => {
+  assert.match(run("1\n2\nSummarize it\n/exit\n"), /sunset in Moda/);
+});
+
+test("Code is printed as text in both examples", () => {
+  const result = run("3\nShow me JavaScript\n/exit\n");
+  assert.match(result, /time\.sleep/);
+  assert.match(result, /clearInterval/);
+  assert.doesNotMatch(result, /^10$/m);
+});
+
+test("New clears context and exit ignores later lines", () => {
+  const result = run("1\n/new\nMake it shorter\n/exit\n3\n");
+  assert.match(result, /prepared answers/);
+  assert.doesNotMatch(result, /time\.sleep/);
+});
+
+test("Unsupported requests explain the limits of the offline demo", () => {
+  assert.match(demoReply("What is the weather today?"), /prepared answers/);
 });
